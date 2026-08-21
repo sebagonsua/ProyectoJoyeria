@@ -1,0 +1,16 @@
+/ui-ux-pro-max Refiná el sitio existente de Joyería Vicar — una joyería familiar tradicional de Tacuarembó, Uruguay (desde 1987), que vende joyas en oro y plata, cuchillos criollos artesanales y mates. La estética es mármol negro y dorado, elegante y de muy buena calidad, y ya está bien encaminada.
+
+IMPORTANTE — NO TOCAR (conservar exactamente como está):
+- El nav completo (logo VICAR, links, botón de WhatsApp, barra superior "El joyero del pueblo")
+- El logo
+- La sección "Del norte, con orgullo" con la foto del Cerro Batoví
+- Los contadores animados de React (39 años, +28.000 piezas, +3.800 clientes)
+- La estructura general de secciones: mantené el layout y el orden actual
+
+QUÉ SÍ QUIERO — un salto de calidad, que no parezca "una página que te haría cualquiera con Claude":
+1. Tipografía: es la prioridad. Llevá el sistema tipográfico a nivel editorial de lujo — jerarquías más intencionales, ligaduras, itálicas display usadas con criterio, tracking y tamaños ópticos bien afinados, detalles como versalitas o números old-style donde aporten. Que la tipografía sola ya se sienta cara.
+2. Micro-interacciones artesanales: hovers, transiciones y reveals hechos a mano, sutiles y físicos. No más ocupado, más caro. Nada de efectos genéricos de librería.
+3. Las secciones inferiores se sienten un poco genéricas comparadas con el hero: elevalas con el mismo nivel de detalle, sin agregarles ruido.
+4. Rendimiento: todas las animaciones tienen que cargar y correr bien en cualquier dispositivo, incluido móvil. Respetá prefers-reduced-motion.
+
+Antes de tocar código, mostrame tu plan de cambios (tipografías propuestas, qué micro-interacciones vas a agregar y dónde) y haceme las preguntas que necesites. No cambies nada de la lista de "no tocar" sin preguntarme primero.

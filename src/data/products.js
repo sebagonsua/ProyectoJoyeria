@@ -1,0 +1,118 @@
+// Cada producto sigue el formato de card pedido:
+// nombre, ley/material, y una lista de atributos en líneas sueltas.
+export const categories = ['Plata', 'Cuchillos', 'Mates']
+
+export const products = [
+  {
+    id: 'esclava-dije-01',
+    categoria: 'Plata',
+    nombre: 'Esclava en plata',
+    ley: '925',
+    atributos: [
+      'Con dije',
+      'Plata certificada',
+      'Modelo de esclava gruesa rayada',
+      'Y medalla con borde',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'esclava-lisa-02',
+    categoria: 'Plata',
+    nombre: 'Esclava en plata',
+    ley: '925',
+    atributos: [
+      'Sin dije',
+      'Plata certificada',
+      'Modelo de esclava lisa clásica',
+      'Cierre a caja reforzado',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'cadena-barbada-03',
+    categoria: 'Plata',
+    nombre: 'Cadena barbada en plata',
+    ley: '925',
+    atributos: [
+      'Con crucifijo',
+      'Plata certificada',
+      'Eslabón barbado doble',
+      'Y baño de rodio',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'anillo-04',
+    categoria: 'Plata',
+    nombre: 'Anillo criollo en plata',
+    ley: '925',
+    atributos: [
+      'Con inicial grabada',
+      'Plata certificada',
+      'Modelo ancho facetado',
+      'Y borde labrado a mano',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'cuchillo-criollo-05',
+    categoria: 'Cuchillos',
+    nombre: 'Cuchillo criollo artesanal',
+    ley: 'Acero al carbono',
+    atributos: [
+      'Con virola de alpaca',
+      'Hoja forjada a mano',
+      'Modelo de cabo en asta de ciervo',
+      'Y funda de cuero repujado',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'facon-06',
+    categoria: 'Cuchillos',
+    nombre: 'Facón gaucho',
+    ley: 'Acero inoxidable',
+    atributos: [
+      'Con guarda de plata',
+      'Hoja pulida a espejo',
+      'Modelo de cabo trenzado en cuero',
+      'Y vaina con contera metálica',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'mate-camionero-07',
+    categoria: 'Mates',
+    nombre: 'Mate camionero',
+    ley: 'Alpaca y cuero',
+    atributos: [
+      'Con virola de alpaca',
+      'Cuero curtido a mano',
+      'Modelo forrado, base reforzada',
+      'Y bombilla a juego incluida',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+  {
+    id: 'mate-imperial-08',
+    categoria: 'Mates',
+    nombre: 'Mate imperial en alpaca',
+    ley: 'Alpaca',
+    atributos: [
+      'Con guarda cincelada',
+      'Alpaca de primera calidad',
+      'Modelo imperial de tres virolas',
+      'Y bombilla de pico ancho',
+    ],
+    precio: 'Consultar',
+    imagen: null,
+  },
+]

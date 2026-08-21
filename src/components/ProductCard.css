@@ -1,0 +1,122 @@
+.product-card {
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-alt));
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(circle at 30% 20%, #221c14, #0c0b09 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__media-mark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.04em;
+}
+
+.product-card__ley {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--bg);
+  background: var(--gold-bright);
+  padding: 3px 8px;
+  border-radius: 1px;
+  font-weight: 500;
+}
+
+.product-card__body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card__nombre {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.product-card__rayado {
+  margin-top: -2px;
+}
+
+.product-card__atributos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.product-card__atributos li {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.product-card__footer {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.product-card__precio {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+}
+
+.product-card__cta {
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-dim);
+  padding: 8px 14px;
+  border-radius: 1px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.product-card__cta:hover {
+  background: var(--gold-bright);
+  color: var(--bg);
+}
