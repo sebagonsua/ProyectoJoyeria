@@ -60,7 +60,6 @@ async function generar(origenPath, base) {
   const origen = sharp(origenPath).rotate()
   const { width } = await origen.metadata()
   for (const ancho of ANCHOS) {
-    if (width && width < ancho && ancho !== 800) continue // no agrandamos de más
     const img = origen.clone().resize({ width: ancho, withoutEnlargement: false })
     await img.clone().avif({ quality: 55 }).toFile(`${SALIDA}/${base}-${ancho}.avif`)
     await img.clone().webp({ quality: 78 }).toFile(`${SALIDA}/${base}-${ancho}.webp`)

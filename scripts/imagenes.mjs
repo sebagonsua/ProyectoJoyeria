@@ -51,7 +51,6 @@ for (const archivo of archivos) {
   const { width } = await origen.metadata()
 
   for (const ancho of ANCHOS) {
-    if (width && width < ancho && ancho !== 800) continue // no agrandamos de más
     const base = origen.clone().resize({ width: ancho, withoutEnlargement: false })
     await base.clone().avif({ quality: 55 }).toFile(`${SALIDA}/${nombre}-${ancho}.avif`)
     await base.clone().webp({ quality: 78 }).toFile(`${SALIDA}/${nombre}-${ancho}.webp`)

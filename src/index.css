@@ -1462,31 +1462,54 @@ html.menu-abierto .nav {
 }
 
 .desta-pista {
+  /* El margen lateral y el desvanecido de los bordes tienen que valer lo mismo:
+     si el degradado se define en %, en pantallas angostas cae sobre el texto de
+     la primera tarjeta y parece que el nombre está cortado. Atado al padding,
+     el fundido ocurre siempre sobre el margen. */
+  --pista-margen: clamp(1.25rem, 5vw, 4rem);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: clamp(240px, 24vw, 330px);
   gap: clamp(1rem, 2vw, 1.8rem);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 0.5rem clamp(1.25rem, 5vw, 4rem) 2rem;
+  scroll-padding-left: var(--pista-margen);
+  padding: 0.5rem var(--pista-margen) 2rem;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 3%,
-    #000 97%,
-    transparent
+    transparent 0,
+    #000 var(--pista-margen),
+    #000 calc(100% - var(--pista-margen)),
+    transparent 100%
   );
   mask-image: linear-gradient(
     to right,
-    transparent,
-    #000 3%,
-    #000 97%,
-    transparent
+    transparent 0,
+    #000 var(--pista-margen),
+    #000 calc(100% - var(--pista-margen)),
+    transparent 100%
   );
 }
 .desta-pista::-webkit-scrollbar {
   display: none;
+}
+
+/* En celular se muestra una pieza por pantalla: media tarjeta asomando se lee
+   como contenido cortado. El aviso de "deslizá para ver más" y el snap se
+   encargan de indicar que hay más. */
+@media (max-width: 700px) {
+  .desta-pista {
+    /* La tarjeta ocupa el ancho útil y la separación vale dos márgenes: así la
+       siguiente arranca justo fuera de la pantalla y no queda medio producto
+       cortado. El aviso de "deslizá para ver más" indica que hay más. */
+    grid-auto-columns: calc(100vw - var(--pista-margen) * 2);
+    gap: calc(var(--pista-margen) * 2);
+    scroll-snap-type: x mandatory;
+  }
+  .desta-card {
+    scroll-snap-align: center;
+  }
 }
 .desta-card {
   scroll-snap-align: start;
@@ -1515,8 +1538,14 @@ html.menu-abierto .nav {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.75rem;
   padding-top: 1.1rem;
+}
+.desta-cuerpo > div {
+  min-width: 0; /* deja que el nombre largo se acomode en vez de desbordar */
+}
+.desta-precio {
+  white-space: nowrap; /* el precio nunca se parte en dos líneas */
 }
 .desta-nombre {
   font-family: var(--serif);
