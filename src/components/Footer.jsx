@@ -55,7 +55,7 @@ export default function Footer() {
               <br />
               25 de Mayo 381, Centro
               <br />
-              +598 4632 1234
+              <a className="pie-enlace" href="tel:+59892626623">092 626 623</a>
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export default function Footer() {
               <li>
                 <a
                   className="pie-enlace"
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/joyeriavicar/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -90,11 +90,21 @@ export default function Footer() {
               <li>
                 <a
                   className="pie-enlace"
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/people/JOYER%C3%8DA-VICAR/100069444469528/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  className="pie-enlace"
+                  href="https://www.tiktok.com/@joyeriavicar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  TikTok
                 </a>
               </li>
             </ul>
@@ -102,8 +112,21 @@ export default function Footer() {
         </div>
 
         <div className="pie-bajo">
-          <span>© {new Date().getFullYear()} Joyería Vicar · Tacuarembó, Uruguay</span>
-          <span>Lun–Vie 9:00–19:00 · Sáb 9:00–13:00</span>
+          <span>
+            © {new Date().getFullYear()} Joyería Vicar · Tacuarembó, Uruguay · Todos los
+            derechos reservados
+          </span>
+          <span>
+            Desarrollado por{' '}
+            <a
+              href="https://www.instagram.com/terrabytesolutions/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pie-credito"
+            >
+              TerraByte Solutions
+            </a>
+          </span>
         </div>
       </div>
     </footer>

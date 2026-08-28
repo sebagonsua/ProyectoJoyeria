@@ -1,6 +1,9 @@
 /* Catálogo — las piezas con `img` usan fotografías reales del local (public/img). */
 
-export const WSP_NUMERO = '59899123456'
+// Número de la joyería: 092 626 623 (formato internacional para wa.me y tel:)
+export const WSP_NUMERO = '59892626623'
+export const TEL_INTL = '+59892626623'
+export const TEL_VISIBLE = '092 626 623'
 
 export const wspLink = (mensaje) =>
   `https://wa.me/${WSP_NUMERO}?text=${encodeURIComponent(mensaje)}`
@@ -15,6 +18,7 @@ export const CATEGORIAS = [
   { key: 'cuchillos', label: 'Cuchillería' },
   { key: 'lapiceras', label: 'Lapiceras' },
   { key: 'matrices', label: 'Matricería' },
+  { key: 'billeteras', label: 'Billeteras' },
 ]
 
 export const NOMBRE_CAT = {
@@ -26,6 +30,22 @@ export const NOMBRE_CAT = {
   cuchillos: 'Cuchillería',
   lapiceras: 'Lapiceras Parker',
   matrices: 'Matricería y grabado',
+  billeteras: 'Billeteras Escotto',
+}
+
+/* Subcategorías: segundo nivel de filtro dentro de una categoría.
+   Sólo las categorías presentes en este objeto muestran la segunda fila de
+   chips en /productos. Para sumar una, agregá la lista acá y el campo `sub`
+   en los productos correspondientes. */
+export const SUBCATEGORIAS = {
+  joyeria: [
+    { key: 'anillos',  label: 'Anillos' },
+    { key: 'alianzas', label: 'Alianzas' },
+    { key: 'cadenas',  label: 'Cadenas' },
+    { key: 'dijes',    label: 'Dijes' },
+    { key: 'esclavas', label: 'Esclavas' },
+    { key: 'aros',     label: 'Aros' },
+  ],
 }
 
 /* Opciones de orden para el listado de productos. */
@@ -100,14 +120,27 @@ export const ordenarProductos = (lista, criterio) => {
 
 const LISTA = [
   // ── Joyería ──────────────────────────────────────────────
-  { id: 1,  cat: 'joyeria',   img: 'anillo-oro',    nombre: 'Anillo solitario · Oro 18k',    desc: 'Elegancia atemporal en oro amarillo. Talla adaptable en nuestro taller.', precio: '$ 4.500' },
-  { id: 2,  cat: 'joyeria',   img: 'anillo-sello',  nombre: 'Anillo sello · Plata 925',      desc: 'Plata maciza trabajada a mano, con grabado personalizado incluido.', precio: '$ 2.400' },
-  { id: 3,  cat: 'joyeria',   img: 'anillo-piedra', nombre: 'Anillo con piedra · Plata',     desc: 'Montura clásica de plata rodinada con piedra facetada.', precio: '$ 2.100' },
-  { id: 4,  cat: 'joyeria',   img: 'anillo-velvet', nombre: 'Anillo compromiso · Zircón',    desc: 'Cristal brillante en montura fina. En su estuche de terciopelo.', precio: '$ 2.800' },
-  { id: 5,  cat: 'joyeria',   img: 'anillo-rosa',   nombre: 'Anillo rosa labrada · Plata',   desc: 'Flor cincelada artesanalmente, una pieza con alma romántica.', precio: '$ 1.900' },
-  { id: 6,  cat: 'joyeria',   img: 'anillo-duo',    nombre: 'Alianzas grabadas · Par',       desc: 'Par de alianzas con grabado interior sin costo. Oro o plata.', precio: '$ 6.800' },
-  { id: 7,  cat: 'joyeria',   img: 'anillo-navy',   nombre: 'Anillo piedra negra · Plata',   desc: 'Ónix profundo sobre plata 925. Sobriedad y carácter.', precio: '$ 2.300' },
-  { id: 8,  cat: 'joyeria',   img: null,            nombre: 'Cadena pantera · Oro 18k',      desc: 'Cadena de 50 cm en oro amarillo con cierre reforzado.', precio: '$ 8.900' },
+  { id: 54, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-1', 'joya-1-b', 'joya-1-c'], nombre: 'Anillo de compromiso · Plata 925', desc: 'Anillo de compromiso en plata 925 con circonia.', precio: '$ 1.590' },
+  { id: 55, cat: 'joyeria', sub: 'cadenas',   img: 'joya-2',        nombre: 'Gargantilla con corazones · Oro 10k', desc: 'Gargantilla en oro 10k con dijes de corazones.', precio: '$ 17.900' },
+  { id: 57, cat: 'joyeria', sub: 'cadenas',   imgs: ['joya-3', 'joya-3-b'], nombre: 'Cadena con milagrosa · Oro 10k', desc: 'Cadena en oro 10k con dije milagrosa en oro 10k. Largo 50 cm.', precio: '$ 18.900' },
+  { id: 58, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-4', 'joya-4-b'], nombre: 'Anillo doble con nombre · Plata 925', desc: 'Anillo doble con nombre personalizado y costados en oro.', precio: '$ 17.900' },
+  { id: 59, cat: 'joyeria', sub: 'anillos',   img: 'joya-5',        nombre: 'Anillo búho · Plata 925', desc: 'Anillo de plata 925 con búho en oro y detalles en los costados.', precio: '$ 6.500' },
+  { id: 60, cat: 'joyeria', sub: 'dijes',   imgs: ['joya-6', 'joya-6-b'], nombre: 'Dije rectangular · Plata 925', desc: 'Dije rectangular en plata 925 con contra aro de diamante.', precio: '$ 2.900' },
+  { id: 61, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-7', 'joya-7-b', 'joya-7-c'], nombre: 'Anillo cinta policía · Plata 925', desc: 'Anillo cinta en plata 925 de policía, con detalles en oro.', precio: '$ 6.500' },
+  { id: 62, cat: 'joyeria', sub: 'dijes',   img: 'joya-8',        nombre: 'Dije rectangular con iniciales · Oro 10k', desc: 'Dije en oro 10k rectangular, con iniciales personalizadas.', precio: '$ 26.000' },
+  { id: 63, cat: 'joyeria', sub: 'dijes',   img: 'joya-9',        nombre: 'Dije de cruz · Plata', desc: 'Dije de cruz en plata, 18 mm.', precio: '$ 1.890' },
+  { id: 64, cat: 'joyeria', sub: 'dijes',   img: 'joya-10',       nombre: 'Dije San Jorge · Plata', desc: 'Dije San Jorge en plata, 15 mm.', precio: '$ 1.990' },
+  { id: 65, cat: 'joyeria', sub: 'aros',   img: 'joya-11',       nombre: 'Aros de bebé línea Ch · Oro 18k', desc: 'Aros de bebé línea Ch, perno de oro 18k con garantía. Varios modelos: circonias, perla mallorca y toda perla.', precio: '$ 3.900' },
+  { id: 68, cat: 'joyeria', sub: 'alianzas',   imgs: ['joya-13', 'joya-13-b'], nombre: 'Alianzas 4 mm · Oro 10k', desc: 'Alianzas en oro 10k de 4 mm, con grabado incluido.', precio: 'Consultar' },
+  { id: 69, cat: 'joyeria', sub: 'anillos',   img: 'joya-14',       nombre: 'Anillo maestra · Plata 925', desc: 'Anillo maestra en plata 925 con bordes en oro.', precio: '$ 7.500' },
+  { id: 70, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-15', 'joya-15-b', 'joya-15-c'], nombre: 'Anillo de mesa · Plata 925', desc: 'Anillo de mesa en plata 925 y oro 10k.', precio: '$ 5.500' },
+  { id: 71, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-16', 'joya-16-b', 'joya-16-c'], nombre: 'Anillo policía macizo · Plata 925', desc: 'Anillo de policía macizo con antorcha, en plata 925 y oro 10k.', precio: '$ 6.900' },
+  { id: 72, cat: 'joyeria', sub: 'alianzas',   imgs: ['joya-17', 'joya-17-b'], nombre: 'Alianzas bicolor · Plata 925', desc: 'Alianzas bicolor en plata 925 y oro 10k.', precio: '$ 6.900' },
+  { id: 75, cat: 'joyeria', sub: 'esclavas',   img: 'joya-18',       nombre: 'Esclava martillada · Plata 925', desc: 'Esclava martillada en plata 925 con inicial en oro 10k.', precio: '$ 5.500' },
+  { id: 78, cat: 'joyeria', sub: 'cadenas',   imgs: ['joya-19', 'joya-19-b'], nombre: 'Juego cadena y punto de luz · Plata 925', desc: 'Cadena con punto de luz en plata 925 y circonia. Precio del juego.', precio: '$ 2.990' },
+  { id: 79, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-20', 'joya-20-b', 'joya-20-c', 'joya-20-d'], nombre: 'Anillo de compromiso · Oro 10k', desc: 'Anillo de compromiso, engarce inglés con detalle gótico, en oro 10k.', precio: '$ 19.900' },
+  { id: 80, cat: 'joyeria', sub: 'esclavas',   img: 'joya-21',       nombre: 'Esclava media caña · Plata 925', desc: 'Esclava media caña de 6 mm en plata 925, con dije.', precio: '$ 4.900' },
+  { id: 83, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-12', 'joya-12-b'], nombre: 'Anillo profesor · Plata 925', desc: 'Anillo profesor estilo alianza, en plata 925 y oro 10k.', precio: '$ 6.500' },
   // ── Relojes ──────────────────────────────────────────────
   { id: 40, cat: 'relojes',   imgs: ['reloj-1', 'reloj-1-b'], nombre: 'Reloj Orient · Nº 1',  desc: 'Reloj de pulsera Orient, malla de acero. Dos ángulos de la pieza; consultá stock en el local.', precio: 'U$S 205' },
   { id: 41, cat: 'relojes',   imgs: ['reloj-2', 'reloj-2-b'], nombre: 'Reloj Orient · Nº 2',  desc: 'Reloj de pulsera Orient, malla de acero. Dos ángulos de la pieza; consultá stock en el local.', precio: 'U$S 216' },
@@ -127,28 +160,24 @@ const LISTA = [
   { id: 32, cat: 'relojes',   img: null,            nombre: 'Reparación de relojes',         desc: 'Diagnóstico, limpieza de máquina y ajuste. Trabajo de taller.', precio: 'Consultar' },
   // ── Matricería y grabado ─────────────────────────────────
   { id: 33, cat: 'matrices',  img: 'escotto',       nombre: 'Matriz para sello personalizado', desc: 'Tallado de matriz a medida para sellos, monogramas y escudos.', precio: 'Consultar' },
-  { id: 34, cat: 'matrices',  img: null,            nombre: 'Grabado sobre metal',           desc: 'Nombres, fechas y dedicatorias sobre joyas, cuchillos, mates y termos.', precio: 'Consultar' },
-  { id: 35, cat: 'matrices',  img: null,            nombre: 'Troquel para medallas',         desc: 'Matriz y acuñado de medallas y distintivos para clubes y empresas.', precio: 'Consultar' },
   // ── Cuchillería ──────────────────────────────────────────
-  { id: 9,  cat: 'cuchillos', img: null,            nombre: 'Cuchillo criollo clásico',      desc: 'Forjado a mano, mango de madera de quebracho blanco.', precio: '$ 1.200' },
-  { id: 10, cat: 'cuchillos', img: null,            nombre: 'Cuchillo gaucho premium',       desc: 'Acero inoxidable, mango de cuero trenzado a mano.', precio: '$ 1.800' },
-  { id: 11, cat: 'cuchillos', img: null,            nombre: 'Facón artesanal',               desc: 'Hoja de 25 cm, vaina de cuero vacuno repujado.', precio: '$ 2.500' },
-  { id: 12, cat: 'cuchillos', img: 'escotto',       nombre: 'Pieza de colección · Escotto',  desc: 'Cuchillería artesanal de Matrices Escotto, grabada y numerada.', precio: '$ 3.500' },
+  { id: 81, cat: 'cuchillos', img: 'cuchillo-2',    nombre: 'Juego cuchillo y chaira · Alpaca y oro', desc: 'Juego de cuchillo y chaira en alpaca y oro. Hoja cazador al filo, chaira Fran Wenk.', precio: '$ 14.000' },
+  { id: 82, cat: 'cuchillos', img: 'cuchillo-1',    nombre: 'Cuchillo completo · Plata 900', desc: 'Cuchillo completo en plata 900 con apliques en oro 18k. Hoja forjada a mano con marca en plata 1000, botón a mano y pulido. Con garantía.', precio: '$ 40.000' },
   // ── Mates ────────────────────────────────────────────────
-  { id: 13, cat: 'mates',     img: null,            nombre: 'Mate calabaza curado',          desc: 'Calabaza tradicional con virola de alpaca pulida.', precio: '$ 450' },
-  { id: 14, cat: 'mates',     img: null,            nombre: 'Mate de lapacho torneado',      desc: 'Tallado artesanal en madera dura, interior curado.', precio: '$ 680' },
-  { id: 15, cat: 'mates',     img: null,            nombre: 'Mate alpaca labrado',           desc: 'Metal trabajado con motivos criollos y florales.', precio: '$ 920' },
+  { id: 73, cat: 'mates',     img: 'mate-1',        nombre: 'Mate imperial con aplique',     desc: 'Mate imperial con aplique grande y dos iniciales personalizadas.', precio: '$ 2.799' },
   // ── Bombillas ────────────────────────────────────────────
-  { id: 16, cat: 'bombillas', img: 'bombillas',     nombre: 'Bombillas de alpaca · Escotto', desc: 'Bombillas artesanales seleccionadas, filtro desmontable.', precio: '$ 750' },
-  { id: 36, cat: 'bombillas', img: null,            nombre: 'Bombilla pico de loro',         desc: 'La clásica de acero inoxidable, resorte reforzado y fácil limpieza.', precio: 'Consultar' },
-  { id: 37, cat: 'bombillas', img: null,            nombre: 'Bombilla de alpaca labrada',    desc: 'Trabajo de cincelado a mano sobre alpaca, con filtro desmontable.', precio: 'Consultar' },
+  { id: 74, cat: 'bombillas', img: 'bombilla-1',    nombre: 'Bombilla de alpaca y bronce',   desc: 'Bombilla artesanal en alpaca y bronce.', precio: '$ 1.490' },
+  { id: 76, cat: 'bombillas', img: 'bombilla-2',    nombre: 'Bombilla girasol · Alpaca',     desc: 'Bombilla de alpaca con cuatro iniciales en bronce y detalle girasol en el pico.', precio: '$ 1.999' },
+  { id: 77, cat: 'bombillas', img: 'bombilla-3',    nombre: 'Bombilla estilo Melo · Plata 800', desc: 'Bombilla en plata 800, estilo Melo, con garantía.', precio: '$ 7.900' },
   // ── Termos ───────────────────────────────────────────────
   { id: 17, cat: 'termos',    img: 'termo-negro',   nombre: 'Termo Escotto matero · Negro',  desc: 'Acero inoxidable de doble pared, pico cebador y manija.', precio: '$ 2.600' },
   { id: 18, cat: 'termos',    img: 'termo-rojo',    nombre: 'Termo Escotto 1 L · Rojo',      desc: 'El clásico uruguayo en rojo profundo, tapón cebador.', precio: '$ 2.400' },
   { id: 19, cat: 'termos',    img: 'termo-trio',    nombre: 'Línea Escotto · Colores',       desc: 'Rojo, negro o blanco. Garantía oficial Escotto.', precio: '$ 2.400' },
   // ── Lapiceras ────────────────────────────────────────────
-  { id: 20, cat: 'lapiceras', img: 'parker-set',    nombre: 'Lapicera Parker · Estuche',     desc: 'Bolígrafo Parker con estuche y bolsa de regalo.', precio: '$ 1.900' },
-  { id: 21, cat: 'lapiceras', img: 'parker-duo',    nombre: 'Set escritura Parker',          desc: 'Dúo de lapiceras Parker, el regalo empresarial perfecto.', precio: '$ 2.900' },
+  { id: 56, cat: 'lapiceras', img: 'lapicera-1',    nombre: 'Lapicera Parker con grabado',   desc: 'Lapicera Parker con grabado personalizado incluido.', precio: '$ 1.600' },
+  // ── Billeteras ──────────────────────────────────────────
+  { id: 66, cat: 'billeteras', img: 'billetera-1',  nombre: 'Billetera de cuero · Escotto', desc: 'Billetera de cuero genuino, marca Escotto.', precio: '$ 1.490' },
+  { id: 67, cat: 'billeteras', img: 'billetera-2',  nombre: 'Billetera de cuero · Escotto', desc: 'Billetera de cuero genuino, marca Escotto.', precio: '$ 1.490' },
 ]
 
 /* El orden de la vista "Todo" sigue siempre el orden de CATEGORIAS. */
@@ -158,6 +187,6 @@ export const PRODUCTOS = [...LISTA].sort(
   (a, b) => ORDEN_CAT.indexOf(a.cat) - ORDEN_CAT.indexOf(b.cat)
 )
 
-export const DESTACADOS = [1, 5, 17, 16, 20, 4].map((id) =>
+export const DESTACADOS = [79, 57, 40, 73, 81, 77].map((id) =>
   PRODUCTOS.find((p) => p.id === id)
 )

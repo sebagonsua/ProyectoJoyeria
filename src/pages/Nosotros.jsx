@@ -1,6 +1,5 @@
 import usePage from '../hooks/usePage'
 import Pic from '../components/Pic'
-import { Pin } from '../components/Iconos'
 
 const HITOS = [
   { fecha: '2006', txt: 'Llega mi padre a Tacuarembó con toda la familia y arranca el oficio.' },
@@ -16,32 +15,10 @@ const VALORES = [
   { num: '04', tit: 'Palabra', desc: 'Acá el trato es directo y la palabra vale: te asesoramos como a un vecino.' },
 ]
 
-const LOCALES = [
-  {
-    ciudad: 'Tacuarembó',
-    nombre: 'Casa central',
-    direccion: '25 de Mayo 381',
-    telefono: '+598 4632 1234',
-    horario: 'Lun–Vie 9:00–19:00 · Sáb 9:00–13:00',
-    mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('25 de Mayo 381, Tacuarembó, Uruguay'),
-    embed: 'https://www.google.com/maps?q=' + encodeURIComponent('25 de Mayo 381, Tacuarembó, Uruguay') + '&z=16&output=embed',
-  },
-  {
-    ciudad: 'Montevideo',
-    nombre: 'Showroom',
-    direccion: 'Canelones 1216',
-    telefono: '+598 2900 5678',
-    horario: 'Lun–Vie 9:30–19:30 · Sáb 10:00–14:00',
-    mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Canelones 1216, Montevideo, Uruguay'),
-    embed: 'https://www.google.com/maps?q=' + encodeURIComponent('Canelones 1216, Montevideo, Uruguay') + '&z=16&output=embed',
-  },
-]
-
-
 export default function Nosotros() {
   usePage(
-    'Nosotros — Joyería Vicar | Desde 2006, tradición familiar en Tacuarembó',
-    'La historia de Joyería Vicar: una familia que llegó a Tacuarembó en 2006 y hoy es referente de joyería y artesanía criolla en el Uruguay.'
+    'Nosotros — Joyería Vicar | Tacuarembó desde 2006',
+    'La historia de Joyería Vicar: una familia que llegó a Tacuarembó en 2006 y hoy trabaja el oro, la plata y la artesanía criolla con taller propio.'
   )
 
   return (
@@ -134,49 +111,6 @@ export default function Nosotros() {
         </div>
       </section>
 
-      {/* Ubicaciones */}
-      <section className="ubis" aria-labelledby="t-ubis">
-        <div className="contenedor">
-          <p className="ceja" data-reveal>Dónde estamos</p>
-          <h2 className="titulo-sec" id="t-ubis" data-reveal style={{ '--i': 1 }}>
-            Dos locales, <em>una casa.</em>
-          </h2>
-          <div className="ubis-grid">
-            {LOCALES.map((l, i) => (
-              <article className="ubi-card" key={l.ciudad} data-reveal style={{ '--i': i }}>
-                <div className="ubi-mapa">
-                  <iframe
-                    src={l.embed}
-                    title={`Mapa — Joyería Vicar ${l.nombre}, ${l.ciudad}`}
-                    loading="lazy"
-                    allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-                <div className="ubi-info">
-                  <span className="ubi-ciudad">{l.ciudad}</span>
-                  <h3 className="ubi-nombre">Joyería Vicar — {l.nombre}</h3>
-                  <p className="ubi-dato">
-                    <strong>Dirección:</strong>{' '}
-                    <a
-                      href={l.mapa}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ubi-dir"
-                    >
-                      <Pin s={14} /> {l.direccion}
-                    </a>
-                    <br />
-                    <strong>Teléfono:</strong> {l.telefono}
-                    <br />
-                    <strong>Horario:</strong> {l.horario}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   )
 }

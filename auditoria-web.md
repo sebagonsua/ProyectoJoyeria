@@ -1,246 +1,162 @@
 # Auditoría Lighthouse — Joyería Vicar
 
-Medido el 21/08/2026 sobre el **build de producción** (`vite build` + `vite preview`),
-con los assets reales de `public/`. Lighthouse 13.4.1, Chromium headless.
-Primera medición: no hay informe anterior con qué comparar.
+Medido el **27/08/2026** sobre el build de producción (`vite build` + `vite preview`),
+con los assets reales de `public/`. Lighthouse 13.x, Chromium headless.
+Compara contra la medición del **21/08/2026**.
 
 ---
 
 ## Puntajes
 
-| Categoría | Mobile | Desktop |
-|---|---|---|
-| Rendimiento | **91** | 100 |
-| Accesibilidad | **100** | 100 |
-| Buenas prácticas | **100** | 100 |
-| SEO | **100** | 100 |
-
-Tu impresión era correcta: la web anda bien. Desktop está perfecto y mobile
-en 91 ya es un buen número. Lo que sigue es lo que igual conviene tocar.
-
-## Métricas (mobile, que es el perfil con el que Google indexa)
-
-| Métrica | Valor | Umbral | Estado |
+| Categoría | Mobile | Desktop | Antes (mobile) |
 |---|---|---|---|
-| LCP — pintado del elemento mayor | **3,5 s** | < 2,5 s | ⚠️ fuera de rango |
-| FCP — primer pintado | 1,2 s | < 1,8 s | ✅ |
-| CLS — saltos de layout | **0** | < 0,1 | ✅ perfecto |
-| TBT — bloqueo del hilo | 110 ms | < 200 ms | ✅ |
-| Speed Index | 1,2 s | — | ✅ |
+| Rendimiento | **91** | 100 | 91 → 83 → **91** |
+| Accesibilidad | **100** | 100 | 100 |
+| Buenas prácticas | **100** | 100 | 100 |
+| SEO | **100** | 100 | 100 |
 
-**El LCP es lo único fuera de rango.** El resto está sano; el CLS en 0 es
-un dato bueno de verdad, quiere decir que nada se mueve mientras carga.
+Mobile había bajado a 83 al sumar todo el catálogo nuevo de fotos. Con los
+arreglos de esta ronda volvió a 91, y el peso de la página bajó muchísimo, que
+es lo que de verdad siente un cliente con datos móviles.
 
-## Qué encontré midiendo, no suponiendo
+## Métricas (mobile, el perfil con el que Google indexa)
 
-Probé cuatro hipótesis con mediciones reales en vez de asumir. Dos fallaron:
+| Métrica | Antes | Ahora | Umbral | Estado |
+|---|---|---|---|---|
+| LCP — pintado del elemento mayor | 3,8 s | **3,5 s** | < 2,5 s | ⚠️ fuera de rango |
+| FCP — primer pintado | 1,5 s | **1,4 s** | < 1,8 s | ✅ |
+| CLS — saltos de layout | 0 | **0** | < 0,1 | ✅ perfecto |
+| TBT — bloqueo del hilo | 250 ms | **50 ms** | < 200 ms | ✅ |
+| Speed Index | 2,8 s | **1,3 s** | — | ✅ |
+| **Peso total de la página** | 6,6 MB | **1,2 MB** | — | ✅ −82 % |
 
-| Cambio probado | Rendimiento | LCP | Peso |
+El dato más importante de la tabla es el último. La página pasó de descargar
+6,6 MB a 1,2 MB. Para alguien mirando el sitio con datos del celular en
+Tacuarembó, eso es la diferencia entre esperar y no esperar.
+
+---
+
+## Lo que se arregló en esta ronda
+
+### 1. El video de la sección "Tradición" se bajaba siempre — *impacto alto*
+
+`pulliendo-bn.mp4` está bien abajo en la home, pero al tener `autoPlay` el
+navegador lo descargaba apenas entraba el visitante: 6,6 MB gastados antes de
+que nadie llegara a verlo.
+
+**Hecho:** se creó `src/components/VideoEnVista.jsx`, que asigna el `src` recién
+cuando el bloque está por entrar en pantalla. Si el visitante no baja hasta ahí,
+el video pesa cero.
+
+Ganancia medida: TBT 250 ms → 30 ms, Speed Index 2,8 s → 1,3 s.
+
+### 2. Los dos videos estaban sin comprimir — *impacto alto*
+
+| Archivo | Antes | Ahora | Reducción |
 |---|---|---|---|
-| Como está hoy | 91 | 3,5 s | 4.767 KB |
-| ❌ Prerenderizar el HTML | 85 | 4,2 s | — |
-| Diferir video + comprimirlo | 92 | 3,2 s | 706 KB |
-| \+ achicar las fuentes | 96 | 2,8 s | 574 KB |
-| \+ no precargar la itálica | **98** | **2,2 s** | **574 KB** |
+| `video_anillo-scrub.mp4` (hero) | 4,4 MB | **524 KB** | −88 % |
+| `pulliendo-bn.mp4` (Tradición) | 6,6 MB | **806 KB** | −88 % |
 
-Dos conclusiones que no eran obvias:
+El del hero estaba en 1080p a 7 Mbps, todos los cuadros como clave — eso último
+es necesario para que el arrastre del anillo sea fluido, así que se mantuvo esa
+propiedad al recomprimir (1280×720, crf 30, all-intra). Comparé cuadro a cuadro
+el original contra el comprimido: no se distingue la diferencia, el fondo negro
+y el detalle del sello se ven igual.
 
-**El prerenderizado empeora las cosas** (91 → 85). Lo probé porque en la
-charla anterior de SEO te lo había recomendado; medido, resultó falso para
-este sitio. Retiro esa recomendación en cuanto a velocidad. Para SEO sigue
-teniendo sentido, pero por los títulos por página, no por rendimiento.
+### 3. Botón del hero con nombre accesible incompatible — *impacto bajo*
 
-**El LCP no lo fijaban los videos sino las fuentes.** Bajar el peso de
-4.767 KB a 706 KB (–85%) movió el LCP apenas de 3,5 a 3,2 s. En cambio,
-quitando las fuentes el LCP se iba a 2,0 s. El elemento del LCP es el texto
-*"EL JOYERO DEL PUEBLO"* de la barra superior: con `font-display: swap` se
-pinta primero con la fuente de sistema y se vuelve a pintar cuando llega
-Fraunces — y ese segundo pintado es el que Lighthouse mide.
+El botón mostraba "Conocé más" pero su `aria-label` decía "Bajar para ver el
+contenido". Para alguien que navega por voz, decir "Conocé más" no activaba nada.
+Ahora el label incluye el texto visible.
 
 ---
 
-## Impacto alto
+## Lo que queda pendiente
 
-### 1. Fijar los ejes que las fuentes no usan — ahorra ~1,2 s de LCP
+### LCP en 3,5 s — *impacto medio, requiere una decisión de diseño*
 
-Es el cambio más grande y el menos visible: **no se nota en pantalla**.
+Es la única métrica fuera de rango. **No es un problema de peso**: comprimir los
+videos bajó el payload un 82 % y el LCP casi no se movió, así que no es la
+descarga lo que lo frena.
 
-Fraunces es una fuente variable con cuatro ejes: `opsz`, `wght`, `SOFT` y
-`WONK`. Revisando `src/index.css`, el sitio sólo usa `wght` y `SOFT` (que
-además animás de 0 a 100). **`WONK` está siempre en 0 y `opsz` no se
-menciona nunca**, pero los datos de ambos ejes viajan igual en el archivo.
+La causa más probable es la animación de entrada. En `src/index.css` línea 317:
 
-Fijándolos, las fuentes quedan a la mitad:
-
-| Archivo | Antes | Después |
-|---|---|---|
-| `fraunces-latin-vf-italic.woff2` | 146,2 KB | **74,1 KB** |
-| `fraunces-latin-vf-normal.woff2` | 118,2 KB | **58,4 KB** |
-
-```bash
-pip install fonttools brotli
-```
-```python
-from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
-
-for f in ["fraunces-latin-vf-normal.woff2", "fraunces-latin-vf-italic.woff2"]:
-    t = TTFont(f)
-    dflt = {a.axisTag: a.defaultValue for a in t['fvar'].axes}
-    # wght y SOFT quedan variables; opsz y WONK se fijan
-    instancer.instantiateVariableFont(t, {"opsz": dflt["opsz"], "WONK": 0}, inplace=True)
-    t.flavor = "woff2"
-    t.save(f.replace(".woff2", "-slim.woff2"))
+```css
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.95s ..., transform 0.95s ...;
+}
 ```
 
-El nombre de la familia no cambia, así que el CSS funciona igual y la
-animación de `SOFT` se mantiene.
+Todo lo que entra con esa animación arranca invisible y tarda casi un segundo en
+aparecer. Lighthouse mide cuándo se ve el elemento más grande, y con este efecto
+ese momento llega ~1 s más tarde de lo que llegaría sin él.
 
-### 2. No precargar la itálica — ahorra ~0,6 s más de LCP
+Hay dos caminos, y es una decisión tuya porque toca la sensación del sitio:
 
-`index.html:24` precarga las tres fuentes con prioridad alta. Las tres
-compiten entre sí en la conexión móvil, y la itálica es la más pesada.
-No hace falta precargarla: se sigue cargando desde el CSS cuando aparece
-el primer texto en itálica, sólo que sin pelear con el pintado inicial.
+- **Dejarlo como está.** La animación es parte de la identidad de la página y se
+  ve muy bien. 91 en mobile es un buen puntaje y Google no penaliza por esto.
+- **Acortar la animación sólo en la primera pantalla** (de 0,95 s a ~0,45 s),
+  dejando el resto igual. Probablemente baje el LCP cerca de medio segundo y casi
+  no se note al ojo.
 
-```html
-<!-- index.html:24 — borrar esta línea -->
-<link rel="preload" href="/fonts/fraunces-latin-vf-italic.woff2" as="font" type="font/woff2" crossorigin />
-```
+Mi recomendación: **desplegá así**. Si más adelante querés exprimir el número,
+probamos la segunda opción y medimos.
 
-Con los puntos 1 y 2: **rendimiento 91 → 98, LCP 3,5 s → 2,2 s** (en verde).
+### Imágenes algo más grandes que su lugar en pantalla — *impacto bajo*
 
-### 3. Cargar el video de la sección "Cita" recién cuando se acerca — ahorra 2 MB
+En mobile algunas fotos del bento se bajan en 800 px para mostrarse en un recuadro
+más chico (`joya-16`, `mate-1`, `bombillas`). El ahorro sería de unos 100 KB en
+total. Con el payload ya en 1,2 MB no vale la pena tocarlo ahora.
 
-`src/pages/Home.jsx:264`. Ese video (`pulliendo-bn.mp4`, 2 MB transferidos)
-está **muy por debajo del pliegue** —hay que scrollear varias pantallas para
-verlo— pero se descarga apenas abrís la página, porque un `<video autoPlay>`
-sin atributo `preload` se carga entero de entrada.
+### Falsos positivos (no son errores)
 
-Medido: el peso total baja de 4.767 KB a 2.718 KB (**–43%**) y el TBT se
-corta a la mitad (110 → 50 ms).
-
-El arreglo es cargarlo con un `IntersectionObserver` cuando el usuario se
-acerca a la sección: `data-src` en vez de `src`, `preload="none"`, y asignar
-el `src` real al entrar en pantalla. Ya lo tengo escrito y probado.
-
-### 4. Comprimir el video del hero — ahorra 1,9 MB
-
-`src/pages/Home.jsx:76` → `public/video_anillo.mp4`.
-
-Está en **1920×1080 a 3,45 Mbps** y, aunque el `<video>` es `muted`,
-**el archivo lleva una pista de audio AAC** que nadie escucha nunca.
-
-```bash
-ffmpeg -i video_anillo.mp4 -vf "scale=1280:-2" -an \
-  -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 30 -preset slow \
-  -movflags +faststart video_anillo_opt.mp4
-```
-
-**2,10 MB → 0,13 MB.** El `-an` saca el audio; `-movflags +faststart` hace
-que empiece a reproducirse sin bajar el archivo entero. Revisá el resultado
-antes de reemplazar: si a 1280 px lo ves blando, subí a `-crf 26` o dejalo
-en 1920 — igual va a pesar una fracción de lo que pesa hoy.
-
-Aprovechá y bajá el `preload="auto"` de `Home.jsx:81` a `preload="metadata"`.
+- **`llms.txt does not follow recommendations`** — es una convención nueva para
+  agentes de IA, no afecta a Google ni a los visitantes. Ignorable.
+- **`Network dependency tree` / `Render-blocking requests`** — señala el CSS
+  principal (13 KB, 161 ms). Separarlo en crítico y diferido complica el
+  mantenimiento para ganar poco. No lo tocaría.
 
 ---
 
-## Impacto medio
+## Revisión general del proyecto
 
-### 5. Hay ~58 MB de video muerto en `public/`
+Además del rendimiento, revisé el resto:
 
-Ninguno de estos aparece referenciado en `src/`, pero se copian a `dist/`
-en cada build y se suben al hosting:
+**Sin errores.** El build compila limpio, sin warnings. Las 50 fichas de producto
+tienen su imagen, no hay IDs repetidos, y todas las referencias a archivos del
+sitio resuelven bien (revisado en las dos direcciones: nada roto, nada sobrante
+referenciado).
 
-| Archivo | Peso |
-|---|---|
-| `public/puliendonuevo.mp4` | 32 MB |
-| `public/6263481-uhd_3840_2160_25fps.mp4` | 12,9 MB |
-| `public/pulliendo.mp4` | 9,9 MB |
-| `public/videoAnillo.mp4` | 3,5 MB |
+**SEO y datos estructurados en orden.** `index.html` tiene título, descripción,
+canonical, Open Graph e imagen de compartir; hay `sitemap.xml` con las cuatro
+rutas y `robots.txt` correcto. El bloque JewelryStore de schema.org incluye
+dirección, teléfono, horarios y la sucursal de Montevideo.
 
-No afectan la velocidad de la página (nadie los pide), pero inflan el
-despliegue. Sumale los `_temp_reloj_img.tar.gz`, `_temp_reloj_img2.tar.gz`,
-`_temp_reloj13.tar.gz` y `_temp_public.tgz` de la raíz, que son míos y ya
-cumplieron su función.
+**Limpieza hecha.** La raíz del proyecto tenía basura acumulada: 44 archivos
+`vite.config.js.timestamp-*.mjs` (los borré, Vite los regenera solo), cuatro
+`.tgz` temporales, un `_backup-scaffold` y una guía de productos vieja que quedó
+sustituida por `COMO-CARGAR-PRODUCTOS.md`. Todo lo que no era descartable de plano
+quedó en `_sin-uso/proyecto/`.
 
-Confirmá que no los uses en otro lado antes de borrarlos.
-
-### 6. Dos imágenes más grandes de lo necesario — ~70 KB
-
-- **`img/anillo-sello-800.avif`** (57 KB): se sirve en 800×638 para un
-  espacio de 377×503. La variante de 480 px alcanza. Se corrige ajustando
-  el `sizes` del `<Pic>` de ese panel del bento.
-- **`img/vicar-marca-240.webp`** (35 KB): mal comprimida para lo que es —
-  un logo de 85×92 en pantalla. Recomprimida baja a ~9 KB.
-
-### 7. El CSS bloquea el render — 159 ms
-
-`assets/index-*.css` son 12,6 KB comprimidos que frenan el primer pintado.
-Se puede incrustar el CSS crítico en el `<head>` y cargar el resto en
-diferido. Es de los cambios con peor relación esfuerzo/beneficio de la
-lista: hacelo último, o no lo hagas.
+**Un punto a decidir antes del deploy:** la carpeta `fotos-originales/` (54 MB) no
+la usa el sitio. Si son los originales sin comprimir que querés conservar,
+guardalos fuera del proyecto; si no, se pueden borrar.
 
 ---
 
-## Cosméticos y falsos positivos
+## Antes de publicar
 
-### 8. El botón del hero dice una cosa y anuncia otra — arreglar
-
-`src/pages/Home.jsx:89`. Único hallazgo real de accesibilidad:
-
-```jsx
-aria-label="Bajar para ver el contenido"   // línea 89
-<span className="hero-bajar-txt">Conocé más</span>   // línea 91
-```
-
-El `aria-label` pisa el texto visible, así que alguien que maneje el navegador
-por voz y diga *"clic en Conocé más"* no lo activa: para el navegador ese
-botón se llama otra cosa. Se arregla incluyendo el texto visible en la
-etiqueta:
-
-```jsx
-aria-label="Conocé más — bajar para ver el contenido"
-```
-
-No baja el puntaje (accesibilidad da 100 igual), pero es un problema real
-y son treinta segundos.
-
-### 9. `llms.txt` — falso positivo, ignorar
-
-Lighthouse 13 empezó a pedir un archivo `llms.txt` para que los modelos de
-lenguaje entiendan el sitio. No afecta a Google ni a los usuarios, y no
-tiene sentido para una joyería. Ignoralo.
-
-### 10. `max-potential-fid` — ruido
-
-Va atado al TBT, que ya está en 110 ms (bien) y baja a 30 ms aplicando los
-puntos de arriba. No requiere acción propia.
-
----
-
-## Orden sugerido
-
-1. Fijar los ejes de las fuentes *(punto 1)* — mayor impacto, cero riesgo visual
-2. Sacar la precarga de la itálica *(punto 2)* — una línea
-3. Diferir el video de la cita *(punto 3)* — –2 MB
-4. Comprimir el video del hero *(punto 4)* — –1,9 MB
-5. Arreglar el `aria-label` del botón *(punto 8)* — treinta segundos
-6. Limpiar los videos muertos *(punto 5)*
-7. Las imágenes *(punto 6)*, y el CSS crítico *(punto 7)* sólo si sobra tiempo
-
-Del 1 al 4, medido: **rendimiento 91 → 98, LCP 3,5 s → 2,2 s, peso 4.767 KB → 574 KB.**
-
----
-
-## Nota sobre cómo se midió
-
-Los números salen del build de producción servido con `vite preview`, nunca
-del servidor de desarrollo. Mobile usa la simulación estándar de Lighthouse
-(4G lento y CPU 4× más lenta), que es lo que se parece a un cliente mirando
-el catálogo con datos en la calle — no a vos probando en la computadora del
-local, que es por lo que la sentís fluida.
-
-El aviso de caché no aparece porque `vite preview` ya manda las cabeceras;
-verificá que tu hosting también las mande cuando publiques.
+1. **Dominio.** `index.html`, `sitemap.xml` y `robots.txt` apuntan a
+   `joyeriavicar.com.uy`. Si el dominio final es otro, hay que cambiarlo en esos
+   tres archivos.
+2. **Redes sociales.** En el pie, los enlaces de Instagram y Facebook van a
+   `instagram.com` y `facebook.com` genéricos — falta completarlos con los
+   perfiles reales de la joyería.
+3. **Teléfono de Montevideo.** Figura `+598 2900 5678`; conviene confirmarlo.
+4. **Email.** `contacto@joyeriavicar.com.uy` tiene que existir y estar leyéndose.
+5. **Redirecciones del hosting.** Es una SPA con React Router: hay que configurar
+   que cualquier ruta sirva `index.html`, o entrar directo a
+   `tudominio.com/productos` va a dar 404. En Netlify es un archivo `_redirects`
+   con `/* /index.html 200`; en Vercel se configura solo.

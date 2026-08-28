@@ -4,6 +4,8 @@ import usePage from '../hooks/usePage'
 import useCountUp from '../hooks/useCountUp'
 import Pic from '../components/Pic'
 import Magnetic from '../components/Magnetic'
+import VideoAnillo from '../components/VideoAnillo'
+import VideoEnVista from '../components/VideoEnVista'
 import { Flecha, Wsp, ICONOS_CAT } from '../components/Iconos'
 import { DESTACADOS, NOMBRE_CAT, wspLink } from '../data/productos'
 
@@ -21,13 +23,13 @@ const MARQUEE = [
 const CHICA = '(max-width: 540px) 94vw, (max-width: 980px) 47vw, 25vw'
 
 const BENTO = [
-  { area: 'joy',  num: '01', titulo: 'Joyería fina',     img: 'anillo-sello', cat: 'joyeria',   sizes: '(max-width: 980px) 94vw, 50vw' },
-  { area: 'relo', num: '02', titulo: 'Relojes',          img: null,           cat: 'relojes',   sizes: CHICA },
-  { area: 'mate', num: '03', titulo: 'Mates',            img: null,           cat: 'mates',     sizes: CHICA },
+  { area: 'joy',  num: '01', titulo: 'Joyería fina',     img: 'joya-16',      cat: 'joyeria',   sizes: '(max-width: 980px) 94vw, 50vw' },
+  { area: 'relo', num: '02', titulo: 'Relojes',          img: 'reloj-3',      cat: 'relojes',   sizes: CHICA },
+  { area: 'mate', num: '03', titulo: 'Mates',            img: 'mate-1',       cat: 'mates',     sizes: CHICA },
   { area: 'bomb', num: '04', titulo: 'Bombillas',        img: 'bombillas',    cat: 'bombillas', sizes: '(max-width: 540px) 94vw, (max-width: 980px) 94vw, 50vw' },
   { area: 'term', num: '05', titulo: 'Termos Escotto',   img: 'termo-trio',   cat: 'termos',    sizes: CHICA },
-  { area: 'cuch', num: '06', titulo: 'Cuchillería',      img: null,           cat: 'cuchillos', sizes: CHICA },
-  { area: 'lapi', num: '07', titulo: 'Lapiceras Parker', img: 'parker-duo',   cat: 'lapiceras', sizes: CHICA },
+  { area: 'cuch', num: '06', titulo: 'Cuchillería',      img: 'cuchillo-2',   cat: 'cuchillos', sizes: CHICA },
+  { area: 'lapi', num: '07', titulo: 'Lapiceras Parker', img: 'lapicera-1',   cat: 'lapiceras', sizes: CHICA },
   { area: 'matr', num: '08', titulo: 'Matricería',       img: 'escotto',      cat: 'matrices',  sizes: CHICA },
 ]
 
@@ -63,22 +65,18 @@ export default function Home() {
   }
 
   usePage(
-    'Joyería Vicar — Joyas, relojes, cuchillos criollos y mates | Tacuarembó, Uruguay',
-    'El joyero del pueblo desde 2006. Joyas en oro y plata, relojes, matricería y grabado, cuchillos criollos, mates, bombillas, termos Escotto y lapiceras Parker en Tacuarembó, Uruguay.'
+    'Joyería Vicar — Joyas, cuchillos y mates | Tacuarembó',
+    'El joyero del pueblo desde 2006. Joyas en oro y plata, cuchillos criollos, mates y grabados hechos en nuestro taller de Tacuarembó. Envíos a todo el Uruguay.'
   )
 
   return (
     <>
       {/* ══ HERO — video a pantalla completa ══ */}
       <section className="hero hero--video" aria-label="Joyería Vicar">
-        <video
+        <VideoAnillo
           className="hero-video"
-          src="/video_anillo.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+          src="/video_anillo-scrub.mp4"
+          etiqueta="Anillo de Joyería Vicar girando — arrastrá con el mouse o el dedo para girarlo"
         />
         <button
           className="hero-bajar"
@@ -86,7 +84,7 @@ export default function Home() {
             const destino = document.querySelector('.colecciones-cab') || document.body
             destino.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }}
-          aria-label="Bajar para ver el contenido"
+          aria-label="Conocé más — bajar para ver el contenido"
         >
           <span className="hero-bajar-txt">Conocé más</span>
           <span className="hero-bajar-flecha" aria-hidden="true">
@@ -232,7 +230,7 @@ export default function Home() {
             {DESTACADOS.map((p) => (
               <Link to={`/productos?cat=${p.cat}`} className="desta-card" key={p.id}>
                 <div className="desta-media">
-                  <Pic nombre={p.img} alt={p.nombre} sizes="(max-width: 700px) 70vw, 330px" />
+                  <Pic nombre={p.img || p.imgs?.[0]} alt={p.nombre} sizes="(max-width: 700px) 70vw, 330px" />
                 </div>
                 <div className="desta-cuerpo">
                   <div>
@@ -259,15 +257,7 @@ export default function Home() {
 
       {/* ══ CITA ══ */}
       <section className="cita">
-        <video
-          className="cita-video"
-          src="/pulliendo-bn.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
+        <VideoEnVista className="cita-video" src="/pulliendo-bn.mp4" />
         <div className="cita-velo" aria-hidden="true" />
         <div className="contenedor">
           <p className="ceja ceja--centro" data-reveal>Tradición</p>

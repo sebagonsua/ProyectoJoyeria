@@ -81,6 +81,15 @@ export const IcoMatriz = ({ s = 40 }) => (
   </svg>
 )
 
+export const IcoBilletera = ({ s = 40 }) => (
+  <svg {...base} width={s} height={s} viewBox="0 0 24 24" strokeWidth={1.1}>
+    <rect x="2.6" y="6.4" width="18.8" height="13" rx="2" />
+    <path d="M2.6 10.4h18.8" />
+    <rect x="14.6" y="12.4" width="5" height="3.4" rx="0.8" />
+    <path d="M6.4 6.4V4.6a1.4 1.4 0 0 1 1.4-1.4h8.4a1.4 1.4 0 0 1 1.4 1.4v1.8" />
+  </svg>
+)
+
 export const IcoBombilla = ({ s = 40 }) => (
   <svg {...base} width={s} height={s} viewBox="0 0 24 24" strokeWidth={1.1}>
     <path d="M18.6 2.6 8.4 12.8" />
@@ -98,4 +107,5 @@ export const ICONOS_CAT = {
   bombillas: IcoBombilla,
   termos: IcoTermo,
   lapiceras: IcoPluma,
+  billeteras: IcoBilletera,
 }

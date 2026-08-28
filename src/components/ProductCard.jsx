@@ -1,4 +1,5 @@
 import './ProductCard.css'
+import { wspLink } from '../data/productos'
 
 export default function ProductCard({ producto }) {
   const { nombre, ley, atributos, precio, imagen } = producto
@@ -28,9 +29,7 @@ export default function ProductCard({ producto }) {
           <span className="product-card__precio">{precio}</span>
           <a
             className="product-card__cta"
-            href={`https://wa.me/59800000000?text=${encodeURIComponent(
-              `Hola, me interesa: ${nombre} (${ley})`
-            )}`}
+            href={wspLink(`Hola, me interesa: ${nombre} (${ley})`)}
             target="_blank"
             rel="noreferrer"
           >
