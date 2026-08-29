@@ -1,0 +1,1 @@
+  { id: 86, cat: 'joyeria', sub: 'anillos', imgs: ['joya-23', 'joya-23-b'], nombre: 'COMPLETAR — Joya 23', desc: 'COMPLETAR', precio: 'Consultar' },

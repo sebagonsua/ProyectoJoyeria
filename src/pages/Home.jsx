@@ -133,7 +133,6 @@ export default function Home() {
               <div className="bento-velo" aria-hidden="true" />
               <div className="bento-marco" aria-hidden="true" />
               <div className="bento-cuerpo">
-                <span className="bento-num">{b.num}</span>
                 <h3 className="bento-titulo">{b.titulo}</h3>
                 <span className="bento-enlace">
                   Explorar <Flecha s={12} />

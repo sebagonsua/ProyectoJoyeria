@@ -60,8 +60,8 @@ export default function Nosotros() {
         <div className="nos-historia-img" data-reveal="mascara">
           <div className="marco-foto">
             <Pic
-              nombre="anillo-duo"
-              alt="Alianzas artesanales del taller de Joyería Vicar"
+              nombre="mapa-tacuarembo"
+              alt="Mapa ilustrado del Uruguay con Tacuarembó destacado, donde está el taller de Joyería Vicar"
               sizes="(max-width: 900px) 94vw, 40vw"
             />
           </div>

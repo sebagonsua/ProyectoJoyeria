@@ -130,6 +130,7 @@ const LISTA = [
   { id: 62, cat: 'joyeria', sub: 'dijes',   img: 'joya-8',        nombre: 'Dije rectangular con iniciales · Oro 10k', desc: 'Dije en oro 10k rectangular, con iniciales personalizadas.', precio: '$ 26.000' },
   { id: 63, cat: 'joyeria', sub: 'dijes',   img: 'joya-9',        nombre: 'Dije de cruz · Plata', desc: 'Dije de cruz en plata, 18 mm.', precio: '$ 1.890' },
   { id: 64, cat: 'joyeria', sub: 'dijes',   img: 'joya-10',       nombre: 'Dije San Jorge · Plata', desc: 'Dije San Jorge en plata, 15 mm.', precio: '$ 1.990' },
+  { id: 86, cat: 'joyeria', sub: 'dijes',   imgs: ['joya-23', 'joya-23-b'], nombre: 'Dije Padre Pío · Plata 925', desc: 'Dije Padre Pío en plata 925, 19 mm.', precio: '$ 1.999' },
   { id: 65, cat: 'joyeria', sub: 'aros',   img: 'joya-11',       nombre: 'Aros de bebé línea Ch · Oro 18k', desc: 'Aros de bebé línea Ch, perno de oro 18k con garantía. Varios modelos: circonias, perla mallorca y toda perla.', precio: '$ 3.900' },
   { id: 68, cat: 'joyeria', sub: 'alianzas',   imgs: ['joya-13', 'joya-13-b'], nombre: 'Alianzas 4 mm · Oro 10k', desc: 'Alianzas en oro 10k de 4 mm, con grabado incluido.', precio: 'Consultar' },
   { id: 69, cat: 'joyeria', sub: 'anillos',   img: 'joya-14',       nombre: 'Anillo maestra · Plata 925', desc: 'Anillo maestra en plata 925 con bordes en oro.', precio: '$ 7.500' },
@@ -141,6 +142,7 @@ const LISTA = [
   { id: 79, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-20', 'joya-20-b', 'joya-20-c', 'joya-20-d'], nombre: 'Anillo de compromiso · Oro 10k', desc: 'Anillo de compromiso, engarce inglés con detalle gótico, en oro 10k.', precio: '$ 19.900' },
   { id: 80, cat: 'joyeria', sub: 'esclavas',   img: 'joya-21',       nombre: 'Esclava media caña · Plata 925', desc: 'Esclava media caña de 6 mm en plata 925, con dije.', precio: '$ 4.900' },
   { id: 83, cat: 'joyeria', sub: 'anillos',   imgs: ['joya-12', 'joya-12-b'], nombre: 'Anillo profesor · Plata 925', desc: 'Anillo profesor estilo alianza, en plata 925 y oro 10k.', precio: '$ 6.500' },
+  { id: 85, cat: 'joyeria', sub: 'anillos',   img: 'joya-22', nombre: 'Anillo redondo con iniciales · Plata 925', desc: 'Anillo redondo en plata 925 con iniciales laterales en oro y detalle de flor.', precio: '$ 6.500' },
   // ── Relojes ──────────────────────────────────────────────
   { id: 40, cat: 'relojes',   imgs: ['reloj-1', 'reloj-1-b'], nombre: 'Reloj Orient · Nº 1',  desc: 'Reloj de pulsera Orient, malla de acero. Dos ángulos de la pieza; consultá stock en el local.', precio: 'U$S 205' },
   { id: 41, cat: 'relojes',   imgs: ['reloj-2', 'reloj-2-b'], nombre: 'Reloj Orient · Nº 2',  desc: 'Reloj de pulsera Orient, malla de acero. Dos ángulos de la pieza; consultá stock en el local.', precio: 'U$S 216' },
@@ -165,14 +167,13 @@ const LISTA = [
   { id: 82, cat: 'cuchillos', img: 'cuchillo-1',    nombre: 'Cuchillo completo · Plata 900', desc: 'Cuchillo completo en plata 900 con apliques en oro 18k. Hoja forjada a mano con marca en plata 1000, botón a mano y pulido. Con garantía.', precio: '$ 40.000' },
   // ── Mates ────────────────────────────────────────────────
   { id: 73, cat: 'mates',     img: 'mate-1',        nombre: 'Mate imperial con aplique',     desc: 'Mate imperial con aplique grande y dos iniciales personalizadas.', precio: '$ 2.799' },
+  { id: 84, cat: 'mates',     imgs: ['mate-2', 'mate-2-b'], nombre: 'Mate galleta · Plata 925', desc: 'Mate galleta con el escudo nacional en plata 925.', precio: '$ 3.500' },
   // ── Bombillas ────────────────────────────────────────────
   { id: 74, cat: 'bombillas', img: 'bombilla-1',    nombre: 'Bombilla de alpaca y bronce',   desc: 'Bombilla artesanal en alpaca y bronce.', precio: '$ 1.490' },
   { id: 76, cat: 'bombillas', img: 'bombilla-2',    nombre: 'Bombilla girasol · Alpaca',     desc: 'Bombilla de alpaca con cuatro iniciales en bronce y detalle girasol en el pico.', precio: '$ 1.999' },
   { id: 77, cat: 'bombillas', img: 'bombilla-3',    nombre: 'Bombilla estilo Melo · Plata 800', desc: 'Bombilla en plata 800, estilo Melo, con garantía.', precio: '$ 7.900' },
   // ── Termos ───────────────────────────────────────────────
-  { id: 17, cat: 'termos',    img: 'termo-negro',   nombre: 'Termo Escotto matero · Negro',  desc: 'Acero inoxidable de doble pared, pico cebador y manija.', precio: '$ 2.600' },
-  { id: 18, cat: 'termos',    img: 'termo-rojo',    nombre: 'Termo Escotto 1 L · Rojo',      desc: 'El clásico uruguayo en rojo profundo, tapón cebador.', precio: '$ 2.400' },
-  { id: 19, cat: 'termos',    img: 'termo-trio',    nombre: 'Línea Escotto · Colores',       desc: 'Rojo, negro o blanco. Garantía oficial Escotto.', precio: '$ 2.400' },
+  { id: 19, cat: 'termos',    img: 'termo-trio',    nombre: 'Termo Escotto 1 L · Rojo, negro o blanco', desc: 'Acero inoxidable de doble pared con pico cebador y manija plegable. A elección en rojo, negro o blanco. Garantía oficial Escotto.', precio: '$ 1.590' },
   // ── Lapiceras ────────────────────────────────────────────
   { id: 56, cat: 'lapiceras', img: 'lapicera-1',    nombre: 'Lapicera Parker con grabado',   desc: 'Lapicera Parker con grabado personalizado incluido.', precio: '$ 1.600' },
   // ── Billeteras ──────────────────────────────────────────

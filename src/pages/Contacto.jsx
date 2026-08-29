@@ -64,7 +64,7 @@ export default function Contacto() {
           <em>Hablemos.</em>
         </h1>
         <p className="sub-sec" data-reveal style={{ '--i': 2 }}>
-          Sin turnos ni vueltas: escribinos o pasá por el local, que el mate está
+          Sin turnos ni vueltas, escribinos o pasá por el local, que el mate está
           pronto.
         </p>
       </header>

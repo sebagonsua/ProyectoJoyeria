@@ -1,2 +1,4 @@
 node_modules
 _sin-uso
+dist
+*.timestamp-*.mjs
