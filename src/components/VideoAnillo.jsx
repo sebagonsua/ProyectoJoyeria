@@ -20,8 +20,16 @@ const UMBRAL = 8
 
 const wrap = (t, d) => ((t % d) + d) % d
 
+/* Una copia por tamaño de pantalla. El navegador se queda con la primera cuyo
+   'media' coincide, así el celular no descarga el 1080p. Ojo: el <source> se
+   evalúa una sola vez, al cargar; no cambia si después girás el teléfono. */
+const FUENTES = [
+  { src: '/hero-720.mp4', media: '(max-width: 900px)' },
+  { src: '/hero-1080.mp4' },
+]
+
 export default function VideoAnillo({
-  src = '/video_anillo-scrub.mp4',
+  fuentes = FUENTES,
   className = 'anillo-video',
   etiqueta = 'Anillo artesanal de Joyería Vicar girando — arrastrá para rotarlo',
 }) {
@@ -154,7 +162,6 @@ export default function VideoAnillo({
     <video
       ref={videoRef}
       className={`${className} video-giro`}
-      src={src}
       autoPlay
       muted
       loop
@@ -167,6 +174,10 @@ export default function VideoAnillo({
       controlsList="nodownload noplaybackrate nofullscreen"
       onContextMenu={(ev) => ev.preventDefault()}
       aria-label={etiqueta}
-    />
+    >
+      {fuentes.map((f) => (
+        <source key={f.src} src={f.src} type="video/mp4" media={f.media} />
+      ))}
+    </video>
   )
 }

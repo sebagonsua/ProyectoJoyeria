@@ -3,7 +3,7 @@ import { initReveal } from '../lib/reveal'
 
 /* Dominio público del sitio. Si algún día cambia, se cambia sólo acá
    (y en index.html, sitemap.xml y robots.txt). */
-const SITIO = 'https://joyeriavicar.com.uy'
+const SITIO = 'https://www.joyeriavicar.com'
 
 /** Crea la etiqueta si no existe, y le pone el valor. */
 const meta = (selector, crear, valor) => {

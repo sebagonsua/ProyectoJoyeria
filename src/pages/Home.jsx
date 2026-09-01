@@ -75,7 +75,6 @@ export default function Home() {
       <section className="hero hero--video" aria-label="Joyería Vicar">
         <VideoAnillo
           className="hero-video"
-          src="/video_anillo-scrub.mp4"
           etiqueta="Anillo de Joyería Vicar girando — arrastrá con el mouse o el dedo para girarlo"
         />
         <button

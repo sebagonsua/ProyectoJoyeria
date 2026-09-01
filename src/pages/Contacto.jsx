@@ -97,8 +97,6 @@ export default function Contacto() {
             <h2 className="con-etq">Directo</h2>
             <p className="con-dato">
               <a href="tel:+59892626623">092 626 623</a>
-              <br />
-              <a href="mailto:contacto@joyeriavicar.com.uy">contacto@joyeriavicar.com.uy</a>
             </p>
           </div>
 
@@ -125,7 +123,7 @@ export default function Contacto() {
               <h3>Mensaje en camino</h3>
               <p>
                 Abrimos WhatsApp con tu consulta. Si preferís, también podés
-                escribirnos a contacto@joyeriavicar.com.uy
+                llamarnos al 092 626 623.
               </p>
               <button className="btn btn--linea" onClick={() => setEnviado(false)}>
                 <span>Enviar otra consulta</span>

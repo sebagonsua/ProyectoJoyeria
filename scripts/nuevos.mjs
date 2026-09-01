@@ -22,7 +22,7 @@
  * carpeta (Joya 22 → joya-22, joya-22-b, joya-22-c...).
  */
 
-import { mkdir, readdir, writeFile, readFile } from 'node:fs/promises'
+import { mkdir, readdir, writeFile, readFile, stat, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -56,15 +56,32 @@ const yaProcesada = (base, archivos) =>
 const soloFotos = (lista) =>
   lista.filter((f) => EXT_FOTO.has(path.extname(f).toLowerCase())).sort()
 
+/**
+ * Escribe un archivo y verifica que no haya quedado vacio.
+ *
+ * Si la codificacion falla a mitad de camino, sharp puede dejar un archivo de
+ * 0 bytes. El navegador elige el <source> por tipo ANTES de decodificarlo, asi
+ * que un avif vacio no cae al webp: la foto queda en blanco. Por eso, si el
+ * resultado no tiene un tamano razonable, lo borramos y cortamos con error.
+ */
+async function escribir(pipeline, destino) {
+  await pipeline.toFile(destino)
+  const { size } = await stat(destino)
+  if (size < 1024) {
+    await rm(destino, { force: true })
+    throw new Error(`La codificacion de ${destino} fallo (quedo en ${size} bytes).`)
+  }
+}
+
 async function generar(origenPath, base) {
   const origen = sharp(origenPath).rotate()
   const { width } = await origen.metadata()
   for (const ancho of ANCHOS) {
     const img = origen.clone().resize({ width: ancho, withoutEnlargement: false })
-    await img.clone().avif({ quality: 55 }).toFile(`${SALIDA}/${base}-${ancho}.avif`)
-    await img.clone().webp({ quality: 78 }).toFile(`${SALIDA}/${base}-${ancho}.webp`)
+    await escribir(img.clone().avif({ quality: 55 }), `${SALIDA}/${base}-${ancho}.avif`)
+    await escribir(img.clone().webp({ quality: 78 }), `${SALIDA}/${base}-${ancho}.webp`)
     if (ancho === 800) {
-      await img.clone().jpeg({ quality: 82, mozjpeg: true }).toFile(`${SALIDA}/${base}-${ancho}.jpg`)
+      await escribir(img.clone().jpeg({ quality: 82, mozjpeg: true }), `${SALIDA}/${base}-${ancho}.jpg`)
     }
   }
 }

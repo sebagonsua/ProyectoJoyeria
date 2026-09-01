@@ -47,7 +47,7 @@ export default function Nosotros() {
             conocido en la ciudad, ganado a fuerza de buen trabajo y trato cercano.
           </p>
           <p data-reveal style={{ '--i': 3 }}>
-            En 2017 me sumé yo al oficio, y desde entonces no paramos de incorporar
+            En 2017 me sumo al oficio, y desde entonces no paramos de incorporar
             cosas nuevas: herramientas para una mejor terminación, máquinas láser,
             microfusión, cada vez más tecnología y nuevos cursos para seguir
             aprendiendo.
@@ -55,6 +55,9 @@ export default function Nosotros() {
           <p data-reveal style={{ '--i': 4 }}>
             Hoy, con locales en Tacuarembó y Montevideo, llevamos la esencia del
             interior y la tradición gaucha a todo el país, sin perder jamás la raíz.
+          </p>
+          <p className="firma" data-reveal style={{ '--i': 5 }}>
+            José Escotto
           </p>
         </div>
         <div className="nos-historia-img" data-reveal="mascara">

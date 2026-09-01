@@ -73,11 +73,6 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a className="pie-enlace" href="mailto:contacto@joyeriavicar.com.uy">
-                  contacto@joyeriavicar.com.uy
-                </a>
-              </li>
-              <li>
                 <a
                   className="pie-enlace"
                   href="https://www.instagram.com/joyeriavicar/"

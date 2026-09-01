@@ -67,7 +67,7 @@ export default function Productos() {
           name: p.nombre,
           description: p.desc,
           category: NOMBRE_CAT[p.cat],
-          image: `https://joyeriavicar.com.uy/img/${p.imgs?.[0] || p.img}-800.jpg`,
+          image: `https://www.joyeriavicar.com/img/${p.imgs?.[0] || p.img}-800.jpg`,
           brand: { '@type': 'Brand', name: 'Joyería Vicar' },
           offers: {
             '@type': 'Offer',

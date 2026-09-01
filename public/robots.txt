@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joyeriavicar.com.uy/sitemap.xml
+Sitemap: https://www.joyeriavicar.com/sitemap.xml

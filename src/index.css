@@ -1476,7 +1476,14 @@ html.menu-abierto .nav {
   grid-auto-columns: clamp(240px, 24vw, 330px);
   gap: clamp(1rem, 2vw, 1.8rem);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  /* 'proximity' y no 'mandatory': en iOS un carrusel horizontal con snap
+     obligatorio dentro de la pagina vertical hace que Safari vuelva a calcular
+     el enganche cada vez que el carrusel reaparece en pantalla, y al subir con
+     el dedo la pagina se traba y salta mas arriba. Con proximity el enganche
+     se siente igual (la tarjeta ocupa el ancho util, siempre queda cerca de un
+     punto de anclaje) pero ya no fuerza un reposicionamiento. */
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
   scroll-padding-left: var(--pista-margen);
   padding: 0.5rem var(--pista-margen) 2rem;
   scrollbar-width: none;
@@ -1509,7 +1516,7 @@ html.menu-abierto .nav {
        cortado. El aviso de "deslizá para ver más" indica que hay más. */
     grid-auto-columns: calc(100vw - var(--pista-margen) * 2);
     gap: calc(var(--pista-margen) * 2);
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
   }
   .desta-card {
     scroll-snap-align: center;
@@ -2541,6 +2548,30 @@ html.menu-abierto .nav {
   line-height: 1.9;
   margin-bottom: 1.4rem;
   max-width: 56ch;
+}
+/* Firma de puno y letra al pie del relato. Fraunces en italica ligera:
+   la misma voz tipografica del sitio, sin sumar otra fuente al peso. */
+/* Especificidad a la par de '.nos-historia-txt p', que fija color, tamano y
+   un max-width de 56ch: sin esto la firma sale del color del cuerpo y anclada
+   al borde de la columna de texto en vez del borde del bloque. */
+.nos-historia-txt .firma {
+  margin: 2.4rem 0 0;
+  max-width: none;
+  text-align: right;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 380;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1;
+  color: var(--oro);
+}
+.firma:before {
+  content: "";
+  display: block;
+  width: 74px;
+  height: 1px;
+  margin: 0 0 0.85rem auto;
+  background: linear-gradient(to right, transparent, var(--oro-hondo));
 }
 .nos-historia-img {
   position: relative;
