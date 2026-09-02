@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import usePage from '../hooks/usePage'
-import { Wsp, Pin } from '../components/Iconos'
+import { Wsp, Pin, Instagram, TikTok, Facebook } from '../components/Iconos'
 import { wspLink } from '../data/productos'
 
 const ASUNTOS = [
@@ -35,6 +35,12 @@ const LOCALES = [
     mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Canelones 1216, Montevideo, Uruguay'),
     embed: 'https://www.google.com/maps?q=' + encodeURIComponent('Canelones 1216, Montevideo, Uruguay') + '&z=16&output=embed',
   },
+]
+
+const REDES = [
+  { nombre: 'Instagram', url: 'https://www.instagram.com/joyeriavicar/', Ico: Instagram },
+  { nombre: 'TikTok', url: 'https://www.tiktok.com/@joyeriavicar', Ico: TikTok },
+  { nombre: 'Facebook', url: 'https://www.facebook.com/people/JOYER%C3%8DA-VICAR/100069444469528/', Ico: Facebook },
 ]
 
 export default function Contacto() {
@@ -102,13 +108,22 @@ export default function Contacto() {
 
           <div className="con-bloque" data-reveal style={{ '--i': 3 }}>
             <h2 className="con-etq">Seguinos</h2>
-            <p className="con-dato">
-              <a href="https://www.instagram.com/joyeriavicar/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              {' · '}
-              <a href="https://www.tiktok.com/@joyeriavicar" target="_blank" rel="noopener noreferrer">TikTok</a>
-              {' · '}
-              <a href="https://www.facebook.com/people/JOYER%C3%8DA-VICAR/100069444469528/" target="_blank" rel="noopener noreferrer">Facebook</a>
-            </p>
+            <ul className="redes">
+              {REDES.map(({ nombre, url, Ico }) => (
+                <li key={nombre}>
+                  <a
+                    className="red"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={nombre}
+                    title={nombre}
+                  >
+                    <Ico s={19} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

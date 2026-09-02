@@ -13,6 +13,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: Allura;
+  src: url(/fonts/allura-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: Instrument Sans;
   src: url(/fonts/instrument-sans-latin-standard-normal.woff2) format("woff2");
   font-weight: 400 700;
@@ -35,6 +42,7 @@
   --linea: rgba(200, 162, 78, 0.16);
   --linea-f: rgba(200, 162, 78, 0.38);
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --firma: "Allura", "Snell Roundhand", "Apple Chancery", cursive;
   --sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --fs-xs: clamp(0.64rem, 0.6rem + 0.2vw, 0.72rem);
   --fs-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
@@ -2558,11 +2566,11 @@ html.menu-abierto .nav {
   margin: 2.4rem 0 0;
   max-width: none;
   text-align: right;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 380;
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-  line-height: 1;
+  font-family: var(--firma);
+  font-weight: 400;
+  /* Allura tiene ojo chico: necesita mas cuerpo que una serif para pesar igual. */
+  font-size: clamp(2.6rem, 4.6vw, 3.6rem);
+  line-height: 1.05;
   color: var(--oro);
 }
 .firma:before {
@@ -2581,7 +2589,8 @@ html.menu-abierto .nav {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 6px;
-  border: 1px solid var(--linea);
+  /* Sin borde propio: la ilustracion ya trae su marco ornamental y llega al
+     filo, asi que una linea extra se leia como un doble marco. */
 }
 .nos-historia-img img {
   width: 100%;
@@ -2916,6 +2925,32 @@ html.menu-abierto .nav {
 .con-dato a:hover {
   color: var(--oro-vivo);
   border-color: var(--oro);
+}
+/* Redes: el logo de cada marca en un recuadro cuadrado. Area de toque de
+   44px, que es el minimo comodo en celular. */
+.redes {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.2rem;
+}
+.red {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linea-f);
+  border-radius: 6px;
+  color: var(--tinta-2);
+  transition:
+    color 0.3s var(--e-out),
+    border-color 0.3s var(--e-out),
+    transform 0.3s var(--e-out);
+}
+.red:hover,
+.red:focus-visible {
+  color: var(--oro-vivo);
+  border-color: var(--oro);
+  transform: translateY(-2px);
 }
 .horarios {
   display: grid;
